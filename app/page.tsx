@@ -3592,7 +3592,7 @@ export default function AdminDashboardPage() {
               {/* Image Upload for Banner Ad */}
               <div>
                 <label className="text-slate-300 font-bold block mb-1">
-                  تصویر تبلیغ / محصولات بنر
+                  تصویر تبلیغ / محصولات بنر (پرتریت عمودی)
                 </label>
                 <div className="border border-dashed border-slate-700 hover:border-emerald-500 rounded-xl p-4 text-center cursor-pointer relative bg-slate-800/40">
                   <input
@@ -3613,12 +3613,14 @@ export default function AdminDashboardPage() {
                       ? "تصویر فعلی انتخاب شده (برای تغییر کلیک کنید)"
                       : "برای انتخاب عکس تبلیغ کلیک کنید یا فایل را بکشید"}
                   </p>
-                  <p className="text-[10px] text-slate-500">ذخیره خودکار در پوشه سرور و فضای ابری</p>
+                  <p className="text-[10px] text-emerald-400/90 font-medium mt-1">
+                    💡 برای بهترین جلوه در کارت هیرو، تصویر به صورت عمودی (پرتریت) در ۵۰٪ سمت چپ نمایش داده می‌شود
+                  </p>
                 </div>
                 {bannerImageUrl && !bannerImageFile && (
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-[11px] text-slate-400">پیش‌نمایش:</span>
-                    <div className="w-12 h-10 rounded-lg relative overflow-hidden border border-slate-700">
+                    <div className="w-10 h-14 rounded-lg relative overflow-hidden border border-slate-700 shadow-sm">
                       <Image src={bannerImageUrl} alt="Banner" fill className="object-cover" unoptimized />
                     </div>
                   </div>
