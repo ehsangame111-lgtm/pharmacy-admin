@@ -14,7 +14,7 @@ import {
   Eye,
   CheckCircle2,
 } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatToman } from "@/lib/utils";
@@ -51,16 +51,16 @@ export function DashboardTab({
     <div className="space-y-6">
       {/* Pending Orders Callout Banner */}
       {pendingOrders.length > 0 && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5 animate-pulse" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-amber-900">
+              <h4 className="text-sm font-bold text-amber-200">
                 {pendingOrders.length} سفارش جدید در انتظار تأیید فیش بانکی است!
               </h4>
-              <p className="text-xs text-amber-700 mt-0.5">
+              <p className="text-xs text-amber-300/80 mt-0.5">
                 مشتریان فیش کارت به کارت را بارگذاری کرده‌اند. لطفاً پس از تطبیق حساب، سفارش را تأیید فرمایید.
               </p>
             </div>
@@ -68,100 +68,92 @@ export function DashboardTab({
           <Button
             size="sm"
             onClick={() => onNavigateTab("orders")}
-            className="bg-amber-600 hover:bg-amber-700 text-white shrink-0 text-xs"
+            className="bg-amber-600 hover:bg-amber-500 text-white shrink-0 text-xs font-bold"
           >
             مشاهده و تأیید فیش‌ها
           </Button>
         </div>
       )}
 
-      {/* 4 KPI Cards */}
+      {/* 4 Dark KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Inventory Value */}
-        <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">ارزش کل دارایی انبار</span>
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <TrendingUp className="w-4 h-4" />
-              </div>
+        <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl hover:border-slate-700 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-400">ارزش کل دارایی انبار</span>
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <TrendingUp className="w-4 h-4" />
             </div>
-            <div className="mt-3">
-              <p className="text-xl font-black text-slate-900">
-                {formatToman(stats?.totalInventoryValueToman || 0)}
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
-                <span>تعداد موجودی:</span>
-                <strong className="text-slate-700">
-                  {(stats?.totalStockUnits || 0).toLocaleString("fa-IR")} قلم کالا
-                </strong>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="mt-3">
+            <p className="text-xl font-black text-white">
+              {formatToman(stats?.totalInventoryValueToman || 0)}
+            </p>
+            <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
+              <span>تعداد موجودی:</span>
+              <strong className="text-emerald-400">
+                {(stats?.totalStockUnits || 0).toLocaleString("fa-IR")} قلم کالا
+              </strong>
+            </p>
+          </div>
+        </div>
 
         {/* Card 2: Orders */}
-        <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">کل سفارش‌های ثبت‌شده</span>
-              <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
-                <ShoppingBag className="w-4 h-4" />
-              </div>
+        <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl hover:border-slate-700 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-400">کل سفارش‌های ثبت‌شده</span>
+            <div className="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+              <ShoppingBag className="w-4 h-4" />
             </div>
-            <div className="mt-3">
-              <p className="text-xl font-black text-slate-900">
-                {(stats?.totalOrders || orders.length).toLocaleString("fa-IR")}
-              </p>
-              <p className="text-[11px] text-amber-600 mt-1 flex items-center gap-1 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                <span>{pendingOrders.length} فیش در انتظار بررسی</span>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="mt-3">
+            <p className="text-xl font-black text-white">
+              {(stats?.totalOrders || orders.length).toLocaleString("fa-IR")}
+            </p>
+            <p className="text-[11px] text-amber-400 mt-1 flex items-center gap-1 font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span>{pendingOrders.length} فیش در انتظار بررسی</span>
+            </p>
+          </div>
+        </div>
 
         {/* Card 3: Total Medicines Catalog */}
-        <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">تنوع داروها و کاتالوگ</span>
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                <Pill className="w-4 h-4" />
-              </div>
+        <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl hover:border-slate-700 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-400">تنوع داروها و اقلام</span>
+            <div className="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center">
+              <Pill className="w-4 h-4" />
             </div>
-            <div className="mt-3">
-              <p className="text-xl font-black text-slate-900">
-                {(stats?.totalProducts || 0).toLocaleString("fa-IR")}{" "}
-                <span className="text-xs font-normal text-slate-500">دارو و مکمل</span>
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1">
-                در {(stats?.totalCategories || 0).toLocaleString("fa-IR")} دسته‌بندی تخصصی
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="mt-3">
+            <p className="text-xl font-black text-white">
+              {(stats?.totalProducts || 0).toLocaleString("fa-IR")}{" "}
+              <span className="text-xs font-normal text-slate-400">دارو و مکمل</span>
+            </p>
+            <p className="text-[11px] text-slate-400 mt-1">
+              در {(stats?.totalCategories || 0).toLocaleString("fa-IR")} دسته‌بندی تخصصی
+            </p>
+          </div>
+        </div>
 
         {/* Card 4: FEFO Expiry Alerts */}
-        <Card className="hover:shadow-md transition-shadow">
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">هشدارهای انبار (FEFO)</span>
-              <div className="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
-                <AlertTriangle className="w-4 h-4" />
-              </div>
+        <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-xl hover:border-slate-700 transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-slate-400">هشدارهای انبار (FEFO)</span>
+            <div className="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4" />
             </div>
-            <div className="mt-3">
-              <p className="text-xl font-black text-slate-900">
-                {criticalBatches.length.toLocaleString("fa-IR")}{" "}
-                <span className="text-xs font-normal text-slate-500">سری ساخت حساس</span>
-              </p>
-              <p className="text-[11px] text-rose-600 mt-1 font-medium">
-                انقضا کمتر از ۶ ماه آینده
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="mt-3">
+            <p className="text-xl font-black text-white">
+              {criticalBatches.length.toLocaleString("fa-IR")}{" "}
+              <span className="text-xs font-normal text-slate-400">سری ساخت حساس</span>
+            </p>
+            <p className="text-[11px] text-rose-400 mt-1 font-bold">
+              انقضا کمتر از ۶ ماه آینده
+            </p>
+          </div>
+        </div>
       </div>
 
       {/* Two Column Layout: Recent Orders & Expiring Batches */}
@@ -170,11 +162,11 @@ export function DashboardTab({
         <div className="lg:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-white">
                 آخرین سفارش‌های ثبت‌شده
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
-                برای تأیید فیش واریز یا ثبت کد رهگیری روی دکمه بررسی کلیک کنید
+              <p className="text-xs text-slate-400 mt-0.5">
+                برای تأیید فیش واریز یا صدور کد رهگیری پستی کلیک فرمایید
               </p>
             </div>
             <Button
@@ -188,13 +180,13 @@ export function DashboardTab({
             </Button>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+          <div className="bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
             {orders.length === 0 ? (
-              <div className="p-8 text-center text-slate-400 text-xs">
-                هنوز سفارشی ثبت نشده است.
+              <div className="p-8 text-center text-slate-500 text-xs">
+                هنوز سفارشی در سامانه ثبت نشده است.
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-slate-800">
                 {orders.slice(0, 5).map((order) => {
                   const hasReceipt = Boolean(order.paymentReceiptUrl);
                   const isPending =
@@ -204,21 +196,21 @@ export function DashboardTab({
                   return (
                     <div
                       key={order.id}
-                      className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-slate-50/80 transition-colors"
+                      className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:bg-slate-800/40 transition-colors"
                     >
                       <div className="flex items-start gap-3">
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                             isPending
-                              ? "bg-amber-50 text-amber-600 border border-amber-200/60"
-                              : "bg-emerald-50 text-emerald-600 border border-emerald-200/60"
+                              ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                              : "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
                           }`}
                         >
                           <ShoppingBag className="w-4 h-4" />
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-slate-900">
+                            <span className="text-xs font-bold text-white">
                               سفارش #{order.orderNumber || order.id?.slice(0, 8)}
                             </span>
                             <Badge
@@ -229,7 +221,7 @@ export function DashboardTab({
                                   ? "danger"
                                   : isPending
                                   ? "warning"
-                                  : "default"
+                                  : "sky"
                               }
                             >
                               {order.status === "PENDING"
@@ -237,7 +229,7 @@ export function DashboardTab({
                                 : order.status === "CONFIRMED"
                                 ? "تأیید شده"
                                 : order.status === "PROCESSING"
-                                ? "در حال آماده‌سازی"
+                                ? "در حال بسته‌بندی"
                                 : order.status === "SHIPPED"
                                 ? "ارسال شده"
                                 : order.status === "DELIVERED"
@@ -245,9 +237,9 @@ export function DashboardTab({
                                 : order.status}
                             </Badge>
                           </div>
-                          <p className="text-[11px] text-slate-500 mt-1">
+                          <p className="text-[11px] text-slate-400 mt-1">
                             مشتری:{" "}
-                            <span className="font-medium text-slate-700">
+                            <span className="font-bold text-slate-200">
                               {order.customerName ||
                                 `${order.user?.firstName || ""} ${order.user?.lastName || ""}`.trim() ||
                                 "ناشناس"}
@@ -258,7 +250,7 @@ export function DashboardTab({
                       </div>
 
                       <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                        <span className="text-xs font-bold text-slate-900">
+                        <span className="text-xs font-black text-white">
                           {formatToman(order.total)}
                         </span>
 
@@ -283,25 +275,25 @@ export function DashboardTab({
         {/* Right 1 Col: FEFO Expiry Quick Alert List */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900">
+            <h3 className="text-sm font-bold text-white">
               اقلام اولویت خروج (FEFO)
             </h3>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => onNavigateTab("inventory")}
-              className="text-xs text-slate-500 hover:text-slate-900"
+              className="text-xs text-slate-400 hover:text-white"
             >
               مدیریت انبار
             </Button>
           </div>
 
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs space-y-3">
+          <div className="bg-slate-900/80 rounded-2xl border border-slate-800 p-4 shadow-xl space-y-3">
             {criticalBatches.length === 0 ? (
               <div className="py-8 text-center">
-                <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2" />
-                <p className="text-xs font-medium text-slate-700">
-                  وضعیت انقضای تمامی داروها استاندارد است.
+                <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto mb-2" />
+                <p className="text-xs font-bold text-slate-200">
+                  وضعیت انقضای داروها استاندارد است.
                 </p>
                 <p className="text-[11px] text-slate-400 mt-0.5">
                   هیچ سری ساختی تا ۶ ماه آینده منقضی نمی‌شود.
@@ -318,22 +310,22 @@ export function DashboardTab({
                   return (
                     <div
                       key={batch.id}
-                      className="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-center justify-between gap-2"
+                      className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-900 truncate">
+                        <p className="text-xs font-bold text-white truncate">
                           {batch.product?.name || "داروی بدون نام"}
                         </p>
                         <p className="text-[10px] text-slate-400 mt-0.5">
-                          بچ: {batch.batchNumber} • موقعیت: {batch.warehouseLocation || "قفسه اصلی"}
+                          بچ: {batch.batchNumber} • قفسه: {batch.warehouseLocation || "قفسه اصلی"}
                         </p>
                       </div>
 
                       <div className="text-left shrink-0">
-                        <Badge variant={isExpired ? "danger" : diffDays < 60 ? "warning" : "default"}>
-                          {isExpired ? "منقضی شده" : `${diffDays} روز تا انقضا`}
+                        <Badge variant={isExpired ? "danger" : diffDays < 60 ? "danger" : "warning"}>
+                          {isExpired ? "منقضی شده" : `${diffDays} روز`}
                         </Badge>
-                        <p className="text-[10px] text-slate-500 mt-1 font-medium">
+                        <p className="text-[10px] text-slate-400 mt-1 font-bold">
                           {batch.quantity} عدد موجود
                         </p>
                       </div>
@@ -344,16 +336,16 @@ export function DashboardTab({
             )}
           </div>
 
-          {/* Quick System Status Card */}
-          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/60 text-emerald-900">
+          {/* Quick Security Card */}
+          <div className="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-800/60 text-emerald-300">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <h4 className="text-xs font-bold text-emerald-800">
-                پروتکل سلامت داروخانه
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <h4 className="text-xs font-bold text-emerald-200">
+                پروتکل سلامت و اصالت داروخانه
               </h4>
             </div>
-            <p className="text-[11px] text-emerald-700 mt-1.5 leading-relaxed">
-              تمامی عکس‌های رسید بانکی و تصاویر داروها به‌صورت رمزگذاری شده در فضای ابری Cloudflare R2 ذخیره می‌گردند.
+            <p className="text-[11px] text-emerald-300/80 mt-1.5 leading-relaxed">
+              تمامی عکس‌های رسید بانکی و تصاویر داروها به‌صورت مستقیم در باکت امن Cloudflare R2 ذخیره می‌گردند.
             </p>
           </div>
         </div>

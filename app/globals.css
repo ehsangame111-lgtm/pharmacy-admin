@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #020617; /* slate-950 */
+  --foreground: #f8fafc;
 }
 
 body {
@@ -14,23 +14,23 @@ body {
   min-height: 100vh;
 }
 
-/* Custom sleek scrollbar for admin tables & sidebar */
+/* Custom sleek dark scrollbar for admin tables & sidebar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #090d16;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569;
 }
 
 @keyframes pulseSubtle {

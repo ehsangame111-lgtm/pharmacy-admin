@@ -7,20 +7,20 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function Badge({ className, variant = "default", ...props }: BadgeProps) {
   const variants = {
-    default: "bg-slate-100 text-slate-800 border-slate-200",
-    secondary: "bg-slate-100 text-slate-700 border-slate-200",
-    success: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-    emerald: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
-    warning: "bg-amber-50 text-amber-700 border-amber-200/60",
-    danger: "bg-rose-50 text-rose-700 border-rose-200/60",
-    sky: "bg-sky-50 text-sky-700 border-sky-200/60",
-    prescription: "bg-purple-50 text-purple-700 border-purple-200/60",
+    default: "bg-slate-800 text-slate-300 border-slate-700",
+    secondary: "bg-slate-800/80 text-slate-400 border-slate-700/80",
+    success: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    emerald: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    warning: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+    danger: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+    sky: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+    prescription: "bg-purple-500/15 text-purple-300 border-purple-500/30",
   };
 
   return (
     <div
       className={cn(
-        "inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-medium transition-colors",
+        "inline-flex items-center rounded-lg border px-2 py-0.5 text-[11px] font-semibold transition-colors",
         variants[variant] || variants.default,
         className
       )}

@@ -100,16 +100,16 @@ export function InventoryTab({
   return (
     <div className="space-y-6">
       {/* Top Banner explaining FEFO */}
-      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <Boxes className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-emerald-950">
+            <h4 className="text-sm font-bold text-white">
               سیستم انبارداری هوشمند FEFO (First Expired, First Out)
             </h4>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               داروهایی که تاریخ انقضای نزدیک‌تری دارند به صورت خودکار در صدر صف تحویل و اولویت خروج از انبار قرار می‌گیرند.
             </p>
           </div>
@@ -126,7 +126,7 @@ export function InventoryTab({
             });
             setIsModalOpen(true);
           }}
-          className="h-9 px-4 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 shrink-0"
+          className="h-9 px-4 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white gap-1.5 shrink-0 shadow-lg shadow-emerald-950"
         >
           <Plus className="w-4 h-4" />
           <span>ثبت سری ساخت جدید</span>
@@ -134,7 +134,7 @@ export function InventoryTab({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 shadow-xl">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           {[
             { id: "all", label: "همه بچ‌ها" },
@@ -145,10 +145,10 @@ export function InventoryTab({
             <button
               key={tab.id}
               onClick={() => setFilterType(tab.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 filterType === tab.id
-                  ? "bg-emerald-600 text-white font-semibold shadow-xs"
-                  : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                  ? "bg-emerald-600 text-white shadow-md shadow-emerald-950"
+                  : "bg-slate-800/80 text-slate-400 hover:text-white hover:bg-slate-800"
               }`}
             >
               {tab.label}
@@ -162,16 +162,16 @@ export function InventoryTab({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجوی دارو، شماره بچ یا قفسه..."
-            className="pr-10 text-xs h-9 rounded-xl"
+            className="pr-10 text-xs h-9"
           />
         </div>
       </div>
 
       {/* Batches Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+      <div className="bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
-            <thead className="bg-slate-50/80 text-slate-600 border-b border-slate-200/80 font-bold">
+            <thead className="bg-slate-800/80 text-slate-300 border-b border-slate-700/80 font-bold">
               <tr>
                 <th className="py-3 px-4">نام دارو و دسته‌بندی</th>
                 <th className="py-3 px-4">شماره سری ساخت (Batch)</th>
@@ -181,10 +181,10 @@ export function InventoryTab({
                 <th className="py-3 px-4">وضعیت سلامت انقضا</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               {filteredBatches.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400 text-xs">
+                  <td colSpan={6} className="py-12 text-center text-slate-500 text-xs">
                     موردی یافت نشد.
                   </td>
                 </tr>
@@ -206,9 +206,9 @@ export function InventoryTab({
                     : "—";
 
                   return (
-                    <tr key={batch.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr key={batch.id} className="hover:bg-slate-800/40 transition-colors">
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-slate-900">
+                        <p className="font-bold text-white">
                           {batch.product?.name || "داروی حذف شده"}
                         </p>
                         <p className="text-[10px] text-slate-400 mt-0.5">
@@ -216,28 +216,28 @@ export function InventoryTab({
                         </p>
                       </td>
 
-                      <td className="py-3.5 px-4 font-mono font-bold text-slate-700">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/60">
+                      <td className="py-3.5 px-4 font-mono font-bold text-white">
+                        <span className="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700">
                           {batch.batchNumber}
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 text-slate-600">
-                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
+                        <span className="inline-flex items-center gap-1 text-slate-300">
+                          <MapPin className="w-3.5 h-3.5 text-slate-500" />
                           <span>{batch.warehouseLocation || "قفسه مرکزی"}</span>
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="font-black text-slate-900">
+                        <span className="font-black text-white">
                           {batch.quantity.toLocaleString("fa-IR")} عدد
                         </span>
                       </td>
 
                       <td className="py-3.5 px-4">
-                        <span className="font-medium text-slate-700">{expiryDateFormatted}</span>
-                        <span className="block text-[10px] text-slate-400 font-mono" dir="ltr">
+                        <span className="font-medium text-slate-200">{expiryDateFormatted}</span>
+                        <span className="block text-[10px] text-slate-500 font-mono" dir="ltr">
                           {batch.expiryDate ? batch.expiryDate.split("T")[0] : ""}
                         </span>
                       </td>
@@ -264,25 +264,25 @@ export function InventoryTab({
 
       {/* Modal: Add New Batch */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl max-w-lg w-full p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <Boxes className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-white">
                     ثبت سری ساخت جدید در انبار
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     افزودن پارت جدید دارویی با کد TTAC و انقضای مجزا
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -290,13 +290,13 @@ export function InventoryTab({
 
             <form onSubmit={handleAddBatch} className="space-y-4 text-xs">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-300 mb-1">
                   انتخاب داروی مقصد *
                 </label>
                 <select
                   value={formData.productId}
                   onChange={(e) => setFormData({ ...formData, productId: e.target.value })}
-                  className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full h-10 rounded-xl border border-slate-700 bg-slate-800/90 px-3 text-xs text-white focus:outline-none focus:border-emerald-500"
                   required
                 >
                   <option value="">انتخاب دارو</option>
@@ -310,7 +310,7 @@ export function InventoryTab({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     شماره سری ساخت (Batch) *
                   </label>
                   <Input
@@ -323,7 +323,7 @@ export function InventoryTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     تعداد موجودی ورودی *
                   </label>
                   <Input
@@ -337,7 +337,7 @@ export function InventoryTab({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     تاریخ انقضا *
                   </label>
                   <Input
@@ -349,7 +349,7 @@ export function InventoryTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     محل قفسه در انبار
                   </label>
                   <Input
@@ -360,7 +360,7 @@ export function InventoryTab({
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -372,7 +372,7 @@ export function InventoryTab({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-1.5"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

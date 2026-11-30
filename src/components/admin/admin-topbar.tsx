@@ -8,10 +8,12 @@ import {
   Cloud,
   Database,
   Calendar,
-  Sparkles,
+  Send,
+  Loader2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AdminTab } from "./admin-sidebar";
+import { toast } from "sonner";
 
 interface AdminTopbarProps {
   currentTab: AdminTab;
@@ -22,19 +24,27 @@ interface AdminTopbarProps {
 
 const tabTitles: Record<AdminTab, { title: string; subtitle: string }> = {
   dashboard: {
-    title: "داشبورد و آمار لحظه‌ای",
-    subtitle: "بررسی کلی فروش، موجودی انبار و وضعیت سفارش‌ها",
+    title: "داشبورد و وضعیت کل سیستم",
+    subtitle: "بررسی کلی فروش، موجودی انبار، هشدارهای انقضا و فیش‌های بانکی",
   },
   orders: {
-    title: "سفارش‌ها و فیش‌های بانکی",
+    title: "مدیریت سفارش‌ها و فیش‌های بانکی",
     subtitle: "بررسی فیش‌های کارت به کارت، تأیید و صدور کد رهگیری پستی",
   },
   products: {
-    title: "کاتالوگ داروها و مکمل‌ها",
+    title: "کاتالوگ و مدیریت داروها",
     subtitle: "افزودن، ویرایش، قیمت‌گذاری و آپلود مستقیم عکس در Cloudflare R2",
   },
+  categories: {
+    title: "دسته‌بندی‌های دارویی و مکمل‌ها",
+    subtitle: "ساماندهی دسته‌بندی‌های تخصصی و ساختار درختی داروها",
+  },
+  brands: {
+    title: "شرکت‌ها و برندهای داروسازی",
+    subtitle: "مدیریت کمپانی‌های داروسازی معتبر داخلی و بین‌المللی",
+  },
   inventory: {
-    title: "انبارداری و کنترل انقضا (FEFO)",
+    title: "انبارداری و کنترل تاریخ انقضا (FEFO)",
     subtitle: "مدیریت سری ساخت (Batch)، پایش تاریخ انقضا و خروج بر اساس اولویت",
   },
   prescriptions: {
@@ -53,13 +63,21 @@ const tabTitles: Record<AdminTab, { title: string; subtitle: string }> = {
     title: "تنظیمات حساب بانکی و کارت به کارت",
     subtitle: "ویرایش شماره کارت، شبا و نام صاحب حساب نمایش داده شده در سبد خرید",
   },
-  taxonomy: {
-    title: "دسته‌بندی‌ها و برندها",
-    subtitle: "ساماندهی دسته‌های دارویی و شرکت‌های سازنده دارو",
+  coupons: {
+    title: "کدهای تخفیف و کوپن‌های تبلیغاتی",
+    subtitle: "تعریف کدهای تخفیف درصدی یا مبلغ ثابت و تعیین سقف سفارش",
+  },
+  cities: {
+    title: "شهرهای ارسال و تعرفه پیک و پست",
+    subtitle: "تعیین محدوده پوشش‌دهی تهران، شهرستان‌ها و هزینه ارسال اکسپرس",
   },
   users: {
-    title: "مدیریت کاربران و مشتریان",
-    subtitle: "مشاهده خریداران، شماره تماس‌ها و سابقه خرید",
+    title: "مدیریت کاربران و خریداران داروخانه",
+    subtitle: "مشاهده خریداران، شماره تماس‌ها، سابقه خرید و نقش‌های کاربری",
+  },
+  r2: {
+    title: "تنظیمات فضای ابری Cloudflare R2",
+    subtitle: "مدیریت باکت اختصاصی az-drug-store و توزیع پرسرعت مدیا",
   },
 };
 
@@ -70,6 +88,7 @@ export function AdminTopbar({
   isRefreshing = false,
 }: AdminTopbarProps) {
   const [persianDate, setPersianDate] = useState<string>("");
+  const [isTestingTelegram, setIsTestingTelegram] = useState(false);
 
   useEffect(() => {
     try {
@@ -86,51 +105,85 @@ export function AdminTopbar({
     }
   }, []);
 
+  const handleTestTelegram = async () => {
+    try {
+      setIsTestingTelegram(true);
+      const res = await fetch("/api/telegram/test");
+      const data = await res.json();
+      if (data.success) {
+        toast.success(`پیام تست با موفقیت به تلگرام ارسال شد! (شناسه چت: ${data.chatId || "ثبت‌شده"})`);
+      } else {
+        toast.warning(data.message || "لطفاً ابتدا ربات تلگرام را استارت کنید.");
+      }
+    } catch (e: any) {
+      toast.error("خطا در برقراری ارتباط با بات تلگرام");
+    } finally {
+      setIsTestingTelegram(false);
+    }
+  };
+
   const meta = tabTitles[currentTab] || {
     title: "پنل مدیریت",
     subtitle: "داروخانه آنلاین AZ",
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 md:px-6 py-3 flex items-center justify-between gap-4">
       {/* Left: Mobile Toggle & Title */}
       <div className="flex items-center gap-3">
         <button
           onClick={onOpenMobileMenu}
-          className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 md:hidden"
+          className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 md:hidden"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         <div>
-          <h2 className="text-base md:text-lg font-bold text-slate-900 tracking-tight">
+          <h2 className="text-sm md:text-base font-black text-white tracking-tight">
             {meta.title}
           </h2>
-          <p className="text-xs text-slate-500 hidden sm:block mt-0.5">
+          <p className="text-[11px] text-slate-400 hidden sm:block mt-0.5">
             {meta.subtitle}
           </p>
         </div>
       </div>
 
-      {/* Right: Cloud Sync Badges, Date & Actions */}
-      <div className="flex items-center gap-2.5 md:gap-3">
+      {/* Right: Actions, Telegram test, Date & Sync */}
+      <div className="flex items-center gap-2 md:gap-3">
+        {/* Telegram Test Button */}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleTestTelegram}
+          disabled={isTestingTelegram}
+          className="h-8.5 px-3 text-xs font-bold rounded-xl bg-sky-950/60 border-sky-800/80 text-sky-300 hover:bg-sky-900 hover:text-white gap-1.5"
+          title="تست ارسال وب‌هوک به بات تلگرام"
+        >
+          {isTestingTelegram ? (
+            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+          ) : (
+            <Send className="w-3.5 h-3.5 text-sky-400" />
+          )}
+          <span className="hidden md:inline">تست تلگرام</span>
+        </Button>
+
         {/* Cloudflare R2 Status Pill */}
-        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-700 text-xs font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-          <Cloud className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/60 border border-emerald-800/60 text-emerald-300 text-[11px] font-bold">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <Cloud className="w-3 h-3 text-emerald-400" />
           <span>Cloudflare R2 فعال</span>
         </div>
 
         {/* Database Status Pill */}
-        <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">
-          <Database className="w-3.5 h-3.5 text-slate-500" />
+        <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 text-[11px] font-bold">
+          <Database className="w-3 h-3 text-emerald-400" />
           <span>Supabase متصل</span>
         </div>
 
         {/* Persian Date */}
         {persianDate && (
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-slate-500 bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/70">
-            <Calendar className="w-3.5 h-3.5 text-slate-400" />
+          <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-300 bg-slate-800/80 px-2.5 py-1 rounded-xl border border-slate-700">
+            <Calendar className="w-3 h-3 text-slate-400" />
             <span>{persianDate}</span>
           </div>
         )}
@@ -141,15 +194,15 @@ export function AdminTopbar({
           size="sm"
           onClick={onRefresh}
           disabled={isRefreshing}
-          className="h-9 px-3 gap-1.5 text-xs font-medium rounded-xl border-slate-200 hover:bg-slate-50"
-          title="بروزرسانی داده‌ها"
+          className="h-8.5 px-3 gap-1.5 text-xs font-bold rounded-xl border-slate-700 bg-slate-800/80 text-slate-200 hover:bg-slate-700 hover:text-white"
+          title="همگام‌سازی دیتابیس"
         >
           <RefreshCw
-            className={`w-3.5 h-3.5 text-slate-600 ${
-              isRefreshing ? "animate-spin text-emerald-600" : ""
+            className={`w-3.5 h-3.5 text-slate-400 ${
+              isRefreshing ? "animate-spin text-emerald-400" : ""
             }`}
           />
-          <span className="hidden sm:inline">بروزرسانی</span>
+          <span className="hidden sm:inline">همگام‌سازی</span>
         </Button>
 
         {/* View Storefront */}
@@ -157,10 +210,10 @@ export function AdminTopbar({
           href="http://localhost:3000"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden md:inline-flex items-center gap-1.5 h-9 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors"
+          className="hidden md:inline-flex items-center gap-1.5 h-8.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950"
         >
           <span>سایت اصلی</span>
-          <ExternalLink className="w-3 h-3 text-slate-300" />
+          <ExternalLink className="w-3 h-3 text-white" />
         </a>
       </div>
     </header>

@@ -13,9 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl" className="h-full">
-      <body className="min-h-full flex flex-col bg-slate-100 text-slate-800">
-        <Toaster position="top-center" richColors closeButton />
+    <html lang="fa" dir="rtl" className="h-full dark">
+      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+        <Toaster position="top-center" richColors closeButton theme="dark" />
         {children}
       </body>
     </html>

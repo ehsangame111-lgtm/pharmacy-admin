@@ -91,15 +91,15 @@ export function BankTab({
   return (
     <div className="space-y-6 max-w-4xl">
       {/* Header Info */}
-      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center shrink-0">
+      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3 shadow-md">
+        <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
           <CreditCard className="w-5 h-5" />
         </div>
         <div>
-          <h4 className="text-sm font-bold text-emerald-950">
+          <h4 className="text-sm font-bold text-white">
             مدیریت حساب واریز کارت به کارت داروخانه
           </h4>
-          <p className="text-xs text-emerald-700 mt-0.5">
+          <p className="text-xs text-slate-400 mt-0.5">
             این اطلاعات در مرحله پرداخت سبد خرید به خریداران نمایش داده می‌شود تا مبلغ سفارش را واریز و فیش را بارگذاری کنند.
           </p>
         </div>
@@ -108,11 +108,11 @@ export function BankTab({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
         {/* Left Column: Interactive Credit Card Visualizer */}
         <div className="space-y-4">
-          <label className="block text-xs font-bold text-slate-700">
+          <label className="block text-xs font-bold text-slate-300">
             پیش‌نمایش زنده کارت بانکی (مطابق سبد خرید مشتری):
           </label>
 
-          <div className="relative w-full aspect-[1.586/1] rounded-3xl p-6 bg-gradient-to-tr from-slate-950 via-slate-900 to-emerald-950 text-white shadow-xl border border-slate-700/60 overflow-hidden flex flex-col justify-between">
+          <div className="relative w-full aspect-[1.586/1] rounded-3xl p-6 bg-gradient-to-tr from-slate-950 via-slate-900 to-emerald-950 text-white shadow-2xl border border-slate-700/80 overflow-hidden flex flex-col justify-between">
             {/* Background Glows */}
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none" />
             <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -120,7 +120,7 @@ export function BankTab({
             {/* Card Header: EMV Chip & Bank Name */}
             <div className="flex items-center justify-between relative z-10">
               {/* Gold Chip */}
-              <div className="w-11 h-8 rounded-lg bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-300 shadow-xs flex items-center justify-center">
+              <div className="w-11 h-8 rounded-lg bg-gradient-to-br from-amber-200 via-amber-400 to-amber-600 border border-amber-300 shadow-sm flex items-center justify-center">
                 <div className="w-8 h-5 border border-amber-800/30 rounded-xs" />
               </div>
 
@@ -134,16 +134,16 @@ export function BankTab({
 
             {/* Card Number */}
             <div className="relative z-10 my-auto text-center" dir="ltr">
-              <span className="text-xs text-slate-400 font-medium block text-right mb-1">
+              <span className="text-[11px] text-slate-400 font-bold block text-right mb-1">
                 شماره کارت جهت واریز:
               </span>
-              <p className="font-mono text-lg sm:text-xl font-bold tracking-widest text-emerald-300 drop-shadow-sm select-all">
+              <p className="font-mono text-lg sm:text-xl font-bold tracking-widest text-emerald-300 drop-shadow-md select-all">
                 {formatCardDisplay(formData.cardNumber)}
               </p>
             </div>
 
             {/* Card Footer: Shaba & Account Holder */}
-            <div className="relative z-10 flex items-end justify-between text-xs pt-2 border-t border-slate-800/80">
+            <div className="relative z-10 flex items-end justify-between text-xs pt-2 border-t border-slate-800">
               <div>
                 <span className="text-[10px] text-slate-400 block">شماره شبا:</span>
                 <span className="font-mono text-[11px] text-slate-300 select-all" dir="ltr">
@@ -160,17 +160,17 @@ export function BankTab({
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-500 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>تغییرات شما بلافاصله در فرم سبد خرید خریداران فعال خواهد شد.</span>
           </div>
         </div>
 
         {/* Right Column: Settings Form */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 p-6 shadow-xs">
+        <div className="bg-slate-900/80 rounded-3xl border border-slate-800 p-6 shadow-xl">
           <form onSubmit={handleSave} className="space-y-4 text-xs">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 نام بانک صادرکننده *
               </label>
               <Input
@@ -182,7 +182,7 @@ export function BankTab({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 نام و نام خانوادگی صاحب حساب *
               </label>
               <Input
@@ -194,7 +194,7 @@ export function BankTab({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 شماره کارت ۱۶ رقمی *
               </label>
               <Input
@@ -208,7 +208,7 @@ export function BankTab({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-slate-300 mb-1">
                 شماره شبا (با پیشوند IR)
               </label>
               <Input
@@ -225,18 +225,18 @@ export function BankTab({
                 id="isActiveBank"
                 checked={formData.isActive}
                 onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer bg-slate-800 border-slate-700"
               />
-              <label htmlFor="isActiveBank" className="text-xs font-bold text-slate-800 cursor-pointer">
+              <label htmlFor="isActiveBank" className="text-xs font-bold text-slate-200 cursor-pointer">
                 این حساب به عنوان حساب فعال دریافت وجه فعال باشد
               </label>
             </div>
 
-            <div className="pt-4 border-t border-slate-100">
+            <div className="pt-4 border-t border-slate-800">
               <Button
                 type="submit"
                 disabled={isSaving}
-                className="w-full text-xs rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-2 font-bold h-10 shadow-xs"
+                className="w-full text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white gap-2 font-bold h-10 shadow-lg shadow-emerald-950"
               >
                 {isSaving ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

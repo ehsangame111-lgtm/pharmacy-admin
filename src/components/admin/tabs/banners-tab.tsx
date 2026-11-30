@@ -199,16 +199,16 @@ export function BannersTab({
   return (
     <div className="space-y-6">
       {/* Top Banner Notice & Add Button */}
-      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
+      <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-700 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
             <ImageIcon className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-bold text-emerald-950">
+            <h4 className="text-sm font-bold text-white">
               مدیریت بنرهای تبلیغاتی هیرو ۵۰/۵۰ در صفحه اصلی
             </h4>
-            <p className="text-xs text-emerald-700 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               طراحی اختصاصی با تفکیک متقارن: سمت چپ عکس پرتره محصول یا مدل و سمت راست عنوان، تگ و دکمه خرید.
             </p>
           </div>
@@ -216,7 +216,7 @@ export function BannersTab({
 
         <Button
           onClick={openCreateModal}
-          className="h-9 px-4 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 shrink-0"
+          className="h-9 px-4 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white gap-1.5 shrink-0 shadow-lg shadow-emerald-950"
         >
           <Plus className="w-4 h-4" />
           <span>افزودن بنر جدید</span>
@@ -226,19 +226,19 @@ export function BannersTab({
       {/* Banners Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
         {banners.length === 0 ? (
-          <div className="xl:col-span-2 bg-white rounded-3xl border border-slate-200 p-12 text-center text-slate-400 text-xs">
+          <div className="xl:col-span-2 bg-slate-900/80 rounded-3xl border border-slate-800 p-12 text-center text-slate-500 text-xs shadow-xl">
             هنوز بنری برای صفحه اصلی ثبت نشده است. با کلیک بر روی دکمه «افزودن بنر جدید» اولین بنر را بسازید.
           </div>
         ) : (
           banners.map((banner) => (
             <div
               key={banner.id}
-              className="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between gap-4 hover:shadow-md transition-shadow"
+              className="bg-slate-900/80 rounded-3xl border border-slate-800 p-5 shadow-xl flex flex-col justify-between gap-4 hover:border-slate-700 transition-all"
             >
               {/* Live 50/50 Card Preview */}
-              <div className="relative w-full rounded-2xl border border-slate-200/80 bg-slate-50 overflow-hidden flex flex-col sm:flex-row items-stretch min-h-[220px]">
+              <div className="relative w-full rounded-2xl border border-slate-700/80 bg-slate-950 overflow-hidden flex flex-col sm:flex-row items-stretch min-h-[220px]">
                 {/* Left Half: Portrait Image */}
-                <div className="w-full sm:w-1/2 relative bg-slate-200/50 min-h-[160px] sm:min-h-full flex items-center justify-center">
+                <div className="w-full sm:w-1/2 relative bg-slate-900 min-h-[160px] sm:min-h-full flex items-center justify-center">
                   {banner.imageUrl ? (
                     <Image
                       src={banner.imageUrl}
@@ -248,7 +248,7 @@ export function BannersTab({
                       unoptimized
                     />
                   ) : (
-                    <div className="text-slate-400 text-[11px] flex flex-col items-center gap-1">
+                    <div className="text-slate-500 text-[11px] flex flex-col items-center gap-1">
                       <ImageIcon className="w-6 h-6" />
                       <span>بدون تصویر</span>
                     </div>
@@ -256,7 +256,7 @@ export function BannersTab({
 
                   {/* Tag on Top Left */}
                   {banner.tagText && (
-                    <div className="absolute top-2.5 left-2.5 bg-emerald-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1">
+                    <div className="absolute top-2.5 left-2.5 bg-emerald-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1 shadow-sm">
                       <ShieldCheck className="w-3 h-3" />
                       <span>{banner.tagText}</span>
                     </div>
@@ -264,22 +264,22 @@ export function BannersTab({
                 </div>
 
                 {/* Right Half: Text & Button */}
-                <div className="w-full sm:w-1/2 p-4 flex flex-col justify-between items-start text-right bg-white">
+                <div className="w-full sm:w-1/2 p-4 flex flex-col justify-between items-start text-right bg-slate-900/90">
                   <div className="w-full space-y-2">
                     {/* Badge */}
-                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200/60">
+                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
                       <Tag className="w-3 h-3" />
                       <span>{banner.badge || "ویژه این ماه"}</span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-sm font-bold text-slate-900 line-clamp-2">
+                    <h3 className="text-sm font-bold text-white line-clamp-2">
                       {banner.title}
                     </h3>
 
                     {/* Subtitle */}
                     {banner.subtitle && (
-                      <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">
+                      <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
                         {banner.subtitle}
                       </p>
                     )}
@@ -287,7 +287,7 @@ export function BannersTab({
 
                   {/* CTA Button Mock */}
                   <div className="mt-3 w-full">
-                    <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-semibold">
+                    <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold shadow-md shadow-emerald-950">
                       <ShoppingBag className="w-3 h-3" />
                       <span>{banner.buttonText || "همین حالا خرید کنید"}</span>
                     </div>
@@ -296,14 +296,14 @@ export function BannersTab({
               </div>
 
               {/* Banner Metadata & Management Controls */}
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => handleToggleActive(banner)}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
                       banner.isActive
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
-                        : "bg-slate-100 text-slate-500 border border-slate-200"
+                        ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                        : "bg-slate-800 text-slate-400 border-slate-700"
                     }`}
                   >
                     {banner.isActive ? "فعال در سایت" : "غیرفعال"}
@@ -316,7 +316,7 @@ export function BannersTab({
                 <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => openEditModal(banner)}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer"
                     title="ویرایش بنر"
                   >
                     <Pencil className="w-4 h-4" />
@@ -324,7 +324,7 @@ export function BannersTab({
                   <button
                     onClick={() => handleDelete(banner.id, banner.title)}
                     disabled={deletingId === banner.id}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                     title="حذف بنر"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -338,25 +338,25 @@ export function BannersTab({
 
       {/* Modal: Add / Edit Banner */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <ImageIcon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-white">
                     {editingBanner ? "ویرایش بنر هیرو" : "افزودن بنر تبلیغاتی جدید"}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     عکس مستقیماً در Cloudflare R2 آپلود می‌شود
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -364,7 +364,7 @@ export function BannersTab({
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-300 mb-1">
                   عنوان اصلی بنر *
                 </label>
                 <Input
@@ -376,7 +376,7 @@ export function BannersTab({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-300 mb-1">
                   زیرعنوان / متن توضیحی
                 </label>
                 <Input
@@ -388,7 +388,7 @@ export function BannersTab({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     نشان بالا راست (Badge)
                   </label>
                   <Input
@@ -399,7 +399,7 @@ export function BannersTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     تگ بالا چپ تصویر (Tag Text)
                   </label>
                   <Input
@@ -412,7 +412,7 @@ export function BannersTab({
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     متن دکمه (Button Text)
                   </label>
                   <Input
@@ -423,7 +423,7 @@ export function BannersTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     لینک دکمه (Button Link)
                   </label>
                   <Input
@@ -437,12 +437,12 @@ export function BannersTab({
 
               {/* Image Upload Box */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-slate-700">
+                <label className="block text-xs font-bold text-slate-300">
                   تصویر بنر (سمت چپ - پرتره)
                 </label>
 
-                <div className="flex items-center gap-4 p-4 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50">
-                  <div className="relative w-20 h-24 rounded-xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-4 p-4 rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950/60">
+                  <div className="relative w-20 h-24 rounded-xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
                     {formData.imageUrl ? (
                       <Image
                         src={formData.imageUrl}
@@ -452,7 +452,7 @@ export function BannersTab({
                         unoptimized
                       />
                     ) : (
-                      <ImageIcon className="w-6 h-6 text-slate-300" />
+                      <ImageIcon className="w-6 h-6 text-slate-600" />
                     )}
                   </div>
 
@@ -474,9 +474,9 @@ export function BannersTab({
                       className="text-xs rounded-xl gap-1.5"
                     >
                       {isUploading ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+                        <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
                       ) : (
-                        <UploadCloud className="w-4 h-4 text-emerald-600" />
+                        <UploadCloud className="w-4 h-4 text-emerald-400" />
                       )}
                       <span>{isUploading ? "در حال آپلود..." : "انتخاب عکس بنر"}</span>
                     </Button>
@@ -496,15 +496,15 @@ export function BannersTab({
                     id="isActive"
                     checked={formData.isActive}
                     onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
-                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer bg-slate-800 border-slate-700"
                   />
-                  <label htmlFor="isActive" className="text-xs font-bold text-slate-800 cursor-pointer">
+                  <label htmlFor="isActive" className="text-xs font-bold text-slate-200 cursor-pointer">
                     فعال در اسلایدر صفحه اصلی
                   </label>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <label className="text-xs text-slate-600">ترتیب نمایش:</label>
+                  <label className="text-xs text-slate-400">ترتیب نمایش:</label>
                   <Input
                     type="number"
                     value={formData.sortOrder}
@@ -515,7 +515,7 @@ export function BannersTab({
               </div>
 
               {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -527,7 +527,7 @@ export function BannersTab({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-1.5"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-4 h-4 animate-spin" />

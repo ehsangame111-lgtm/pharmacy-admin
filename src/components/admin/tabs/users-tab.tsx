@@ -40,10 +40,10 @@ export function UsersTab({
   return (
     <div className="space-y-6">
       {/* Top Search */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 shadow-xl">
         <div className="flex items-center gap-2">
-          <Users className="w-5 h-5 text-emerald-600" />
-          <h3 className="text-xs font-bold text-slate-900">
+          <Users className="w-5 h-5 text-emerald-400" />
+          <h3 className="text-xs font-bold text-white">
             لیست کاربران و خریداران داروخانه ({users.length} کاربر)
           </h3>
         </div>
@@ -54,16 +54,16 @@ export function UsersTab({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجوی نام، شماره تلفن یا ایمیل..."
-            className="pr-10 text-xs h-9 rounded-xl"
+            className="pr-10 text-xs h-9"
           />
         </div>
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+      <div className="bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
-            <thead className="bg-slate-50/80 text-slate-600 border-b border-slate-200/80 font-bold">
+            <thead className="bg-slate-800/80 text-slate-300 border-b border-slate-700/80 font-bold">
               <tr>
                 <th className="py-3 px-4">نام و نام خانوادگی</th>
                 <th className="py-3 px-4">شماره همراه</th>
@@ -74,10 +74,10 @@ export function UsersTab({
                 <th className="py-3 px-4">تاریخ عضویت</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               {filteredUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400 text-xs">
+                  <td colSpan={7} className="py-12 text-center text-slate-500 text-xs">
                     کاربری با این مشخصات پیدا نشد.
                   </td>
                 </tr>
@@ -92,19 +92,19 @@ export function UsersTab({
                     : "—";
 
                   return (
-                    <tr key={u.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-slate-900 flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 shrink-0">
+                    <tr key={u.id} className="hover:bg-slate-800/40 transition-colors">
+                      <td className="py-3.5 px-4 font-bold text-white flex items-center gap-2">
+                        <div className="w-7 h-7 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400 shrink-0">
                           <User className="w-3.5 h-3.5" />
                         </div>
                         <span>{name}</span>
                       </td>
 
-                      <td className="py-3.5 px-4 text-slate-700" dir="ltr">
+                      <td className="py-3.5 px-4 text-slate-300" dir="ltr">
                         {u.phone || "—"}
                       </td>
 
-                      <td className="py-3.5 px-4 text-slate-500 font-mono text-[11px]" dir="ltr">
+                      <td className="py-3.5 px-4 text-slate-400 font-mono text-[11px]" dir="ltr">
                         {u.email || "—"}
                       </td>
 
@@ -126,11 +126,11 @@ export function UsersTab({
                         </Badge>
                       </td>
 
-                      <td className="py-3.5 px-4 font-bold text-slate-800">
+                      <td className="py-3.5 px-4 font-bold text-emerald-400">
                         {(u.ordersCount || 0).toLocaleString("fa-IR")} سفارش
                       </td>
 
-                      <td className="py-3.5 px-4 text-slate-600">
+                      <td className="py-3.5 px-4 text-purple-300">
                         {(u.prescriptionsCount || 0).toLocaleString("fa-IR")} نسخه
                       </td>
 

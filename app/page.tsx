@@ -6,13 +6,17 @@ import { AdminTopbar } from "@/components/admin/admin-topbar";
 import { DashboardTab } from "@/components/admin/tabs/dashboard-tab";
 import { OrdersTab } from "@/components/admin/tabs/orders-tab";
 import { ProductsTab } from "@/components/admin/tabs/products-tab";
+import { CategoriesTab } from "@/components/admin/tabs/categories-tab";
+import { BrandsTab } from "@/components/admin/tabs/brands-tab";
 import { InventoryTab } from "@/components/admin/tabs/inventory-tab";
 import { PrescriptionsTab } from "@/components/admin/tabs/prescriptions-tab";
 import { ShippingTab } from "@/components/admin/tabs/shipping-tab";
 import { BannersTab } from "@/components/admin/tabs/banners-tab";
 import { BankTab } from "@/components/admin/tabs/bank-tab";
-import { TaxonomyTab } from "@/components/admin/tabs/taxonomy-tab";
+import { CouponsTab } from "@/components/admin/tabs/coupons-tab";
+import { CitiesTab } from "@/components/admin/tabs/cities-tab";
 import { UsersTab } from "@/components/admin/tabs/users-tab";
+import { R2Tab } from "@/components/admin/tabs/r2-tab";
 import { toast } from "sonner";
 
 export default function AdminPage() {
@@ -31,6 +35,8 @@ export default function AdminPage() {
   const [prescriptions, setPrescriptions] = useState<any[]>([]);
   const [banners, setBanners] = useState<any[]>([]);
   const [bankAccount, setBankAccount] = useState<any>(null);
+  const [coupons, setCoupons] = useState<any[]>([]);
+  const [cities, setCities] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
 
   // Selected Order for Receipt modal
@@ -51,6 +57,8 @@ export default function AdminPage() {
         prescriptionsRes,
         bannersRes,
         bankRes,
+        couponsRes,
+        citiesRes,
         usersRes,
       ] = await Promise.allSettled([
         fetch("/api/stats").then((r) => r.json()),
@@ -62,6 +70,8 @@ export default function AdminPage() {
         fetch("/api/prescriptions").then((r) => r.json()),
         fetch("/api/banners").then((r) => r.json()),
         fetch("/api/bank-account").then((r) => r.json()),
+        fetch("/api/coupons").then((r) => r.json()),
+        fetch("/api/cities").then((r) => r.json()),
         fetch("/api/users").then((r) => r.json()),
       ]);
 
@@ -91,6 +101,12 @@ export default function AdminPage() {
       }
       if (bankRes.status === "fulfilled" && bankRes.value?.success) {
         setBankAccount(bankRes.value.accounts?.[0] || bankRes.value.bankAccount || null);
+      }
+      if (couponsRes.status === "fulfilled" && couponsRes.value?.success) {
+        setCoupons(couponsRes.value.coupons || []);
+      }
+      if (citiesRes.status === "fulfilled" && citiesRes.value?.success) {
+        setCities(citiesRes.value.cities || []);
       }
       if (usersRes.status === "fulfilled" && usersRes.value?.success) {
         setUsers(usersRes.value.users || []);
@@ -162,7 +178,7 @@ export default function AdminPage() {
   }).length;
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* Sleek Dark Sidebar */}
       <AdminSidebar
         currentTab={currentTab}
@@ -175,7 +191,7 @@ export default function AdminPage() {
       />
 
       {/* Main Content Area (offset by sidebar width on desktop) */}
-      <div className="flex-1 md:mr-72 flex flex-col min-h-screen transition-all duration-300">
+      <div className="flex-1 md:mr-72 flex flex-col min-h-screen transition-all duration-300 bg-slate-950">
         {/* Top Header */}
         <AdminTopbar
           currentTab={currentTab}
@@ -185,12 +201,12 @@ export default function AdminPage() {
         />
 
         {/* Content Tabs */}
-        <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 md:p-6 max-w-7xl w-full mx-auto">
           {isLoading ? (
             <div className="py-24 text-center space-y-3">
               <div className="w-10 h-10 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
-              <p className="text-xs font-semibold text-slate-600">
-                در حال همگام‌سازی با پایگاه داده و Cloudflare R2...
+              <p className="text-xs font-bold text-slate-400">
+                در حال همگام‌سازی با پایگاه داده Supabase و فضای ابری Cloudflare R2...
               </p>
             </div>
           ) : (
@@ -223,6 +239,20 @@ export default function AdminPage() {
                   categories={categories}
                   brands={brands}
                   onRefreshProducts={() => fetchAllData(true)}
+                />
+              )}
+
+              {currentTab === "categories" && (
+                <CategoriesTab
+                  categories={categories}
+                  onRefreshCategories={() => fetchAllData(true)}
+                />
+              )}
+
+              {currentTab === "brands" && (
+                <BrandsTab
+                  brands={brands}
+                  onRefreshBrands={() => fetchAllData(true)}
                 />
               )}
 
@@ -262,11 +292,17 @@ export default function AdminPage() {
                 />
               )}
 
-              {currentTab === "taxonomy" && (
-                <TaxonomyTab
-                  categories={categories}
-                  brands={brands}
-                  onRefreshTaxonomy={() => fetchAllData(true)}
+              {currentTab === "coupons" && (
+                <CouponsTab
+                  coupons={coupons}
+                  onRefreshCoupons={() => fetchAllData(true)}
+                />
+              )}
+
+              {currentTab === "cities" && (
+                <CitiesTab
+                  cities={cities}
+                  onRefreshCities={() => fetchAllData(true)}
                 />
               )}
 
@@ -275,6 +311,10 @@ export default function AdminPage() {
                   users={users}
                   onRefreshUsers={() => fetchAllData(true)}
                 />
+              )}
+
+              {currentTab === "r2" && (
+                <R2Tab />
               )}
             </>
           )}

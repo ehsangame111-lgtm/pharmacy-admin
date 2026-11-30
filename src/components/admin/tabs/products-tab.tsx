@@ -240,7 +240,7 @@ export function ProductsTab({
   return (
     <div className="space-y-6">
       {/* Top Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/80 p-4 rounded-2xl border border-slate-800 shadow-xl">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
           {/* Search */}
           <div className="relative flex-1 max-w-md">
@@ -249,7 +249,7 @@ export function ProductsTab({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="جستجوی نام دارو، کد SKU یا برند..."
-              className="pr-10 text-xs h-9 rounded-xl"
+              className="pr-10 text-xs h-9"
             />
           </div>
 
@@ -257,7 +257,7 @@ export function ProductsTab({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 h-9 focus:outline-none focus:ring-1 focus:ring-emerald-500 cursor-pointer"
+            className="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 h-9 focus:outline-none focus:border-emerald-500 cursor-pointer"
           >
             <option value="all">همه دسته‌بندی‌ها ({products.length})</option>
             {categories.map((c) => (
@@ -271,7 +271,7 @@ export function ProductsTab({
         {/* Add Product Button */}
         <Button
           onClick={openCreateModal}
-          className="h-9 px-4 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5 shrink-0 shadow-xs"
+          className="h-9 px-4 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white gap-1.5 shrink-0 shadow-lg shadow-emerald-900/40"
         >
           <Plus className="w-4 h-4" />
           <span>افزودن داروی جدید</span>
@@ -279,10 +279,10 @@ export function ProductsTab({
       </div>
 
       {/* Products Table */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-xs">
+      <div className="bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
         <div className="overflow-x-auto">
           <table className="w-full text-right text-xs">
-            <thead className="bg-slate-50/80 text-slate-600 border-b border-slate-200/80 font-bold">
+            <thead className="bg-slate-800/80 text-slate-300 border-b border-slate-700/80 font-bold">
               <tr>
                 <th className="py-3 px-4">تصویر</th>
                 <th className="py-3 px-4">نام دارو و کد اختصاصی (SKU)</th>
@@ -293,10 +293,10 @@ export function ProductsTab({
                 <th className="py-3 px-4 text-center">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-800 text-slate-300">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400 text-xs">
+                  <td colSpan={7} className="py-12 text-center text-slate-500 text-xs">
                     هیچ دارویی با این مشخصات یافت نشد.
                   </td>
                 </tr>
@@ -309,10 +309,10 @@ export function ProductsTab({
                   );
 
                   return (
-                    <tr key={p.id} className="hover:bg-slate-50/80 transition-colors">
+                    <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
                       {/* Image Thumbnail */}
                       <td className="py-3 px-4 w-16">
-                        <div className="relative w-12 h-12 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center">
+                        <div className="relative w-12 h-12 rounded-xl border border-slate-800 bg-slate-950 overflow-hidden flex items-center justify-center">
                           {image ? (
                             <Image
                               src={image}
@@ -322,14 +322,14 @@ export function ProductsTab({
                               unoptimized
                             />
                           ) : (
-                            <Pill className="w-5 h-5 text-slate-300" />
+                            <Pill className="w-5 h-5 text-slate-600" />
                           )}
                         </div>
                       </td>
 
                       {/* Name & SKU */}
                       <td className="py-3 px-4">
-                        <p className="font-bold text-slate-900">{p.name}</p>
+                        <p className="font-bold text-white">{p.name}</p>
                         <p className="text-[10px] text-slate-400 font-mono mt-0.5">
                           SKU: {p.sku || "—"}
                         </p>
@@ -337,7 +337,7 @@ export function ProductsTab({
 
                       {/* Category & Brand */}
                       <td className="py-3 px-4">
-                        <span className="inline-block px-2 py-0.5 bg-slate-100 rounded-md text-[11px] font-medium text-slate-700">
+                        <span className="inline-block px-2 py-0.5 bg-slate-800 border border-slate-700 rounded-md text-[11px] font-medium text-slate-300">
                           {p.category?.name || "بدون دسته‌بندی"}
                         </span>
                         {p.brand?.name && (
@@ -349,11 +349,11 @@ export function ProductsTab({
 
                       {/* Price */}
                       <td className="py-3 px-4">
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-white">
                           {formatToman(p.price)}
                         </span>
                         {p.discountPrice && (
-                          <span className="block text-[10px] text-emerald-600 line-through">
+                          <span className="block text-[10px] text-emerald-400 line-through">
                             {formatToman(p.discountPrice)}
                           </span>
                         )}
@@ -364,10 +364,10 @@ export function ProductsTab({
                         <span
                           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-bold text-[11px] ${
                             totalStock > 20
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                              ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
                               : totalStock > 0
-                              ? "bg-amber-50 text-amber-700 border border-amber-200/60"
-                              : "bg-rose-50 text-rose-700 border border-rose-200/60"
+                              ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                              : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
                           }`}
                         >
                           <Boxes className="w-3 h-3" />
@@ -389,7 +389,7 @@ export function ProductsTab({
                         <div className="flex items-center justify-center gap-1.5">
                           <button
                             onClick={() => openEditModal(p)}
-                            className="p-1.5 rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors cursor-pointer"
                             title="ویرایش دارو"
                           >
                             <Pencil className="w-4 h-4" />
@@ -397,7 +397,7 @@ export function ProductsTab({
                           <button
                             onClick={() => handleDelete(p.id, p.name)}
                             disabled={isDeleting === p.id}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                             title="حذف دارو"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -415,26 +415,26 @@ export function ProductsTab({
 
       {/* Modal: Add / Edit Product */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+          <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
                   <Pill className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="text-base font-bold text-white">
                     {editingProduct ? "ویرایش اطلاعات دارو" : "ثبت داروی جدید در سامانه"}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
+                  <p className="text-xs text-slate-400 mt-0.5">
                     عکس مستقیماً در Cloudflare R2 ذخیره شده و اطلاعات در Supabase ثبت می‌شود
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -445,7 +445,7 @@ export function ProductsTab({
               {/* Row 1: Name, SKU */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     نام فارسی دارو یا مکمل *
                   </label>
                   <Input
@@ -457,7 +457,7 @@ export function ProductsTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     کد اختصاصی (SKU)
                   </label>
                   <Input
@@ -472,13 +472,13 @@ export function ProductsTab({
               {/* Row 2: Category & Brand */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     دسته‌بندی دارویی *
                   </label>
                   <select
                     value={formData.categoryId}
                     onChange={(e) => setFormData({ ...formData, categoryId: e.target.value })}
-                    className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full h-10 rounded-xl border border-slate-700 bg-slate-800/90 px-3 text-xs text-white focus:outline-none focus:border-emerald-500"
                     required
                   >
                     <option value="">انتخاب دسته‌بندی</option>
@@ -491,13 +491,13 @@ export function ProductsTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     برند یا شرکت سازنده
                   </label>
                   <select
                     value={formData.brandId}
                     onChange={(e) => setFormData({ ...formData, brandId: e.target.value })}
-                    className="w-full h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full h-10 rounded-xl border border-slate-700 bg-slate-800/90 px-3 text-xs text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="">انتخاب برند (اختیاری)</option>
                     {brands.map((b) => (
@@ -512,7 +512,7 @@ export function ProductsTab({
               {/* Row 3: Prices */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     قیمت فروش مصرف‌کننده (تومان) *
                   </label>
                   <Input
@@ -525,7 +525,7 @@ export function ProductsTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     قیمت خرید داروساز (تومان)
                   </label>
                   <Input
@@ -537,7 +537,7 @@ export function ProductsTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     قیمت با تخفیف ویژه (تومان)
                   </label>
                   <Input
@@ -551,13 +551,13 @@ export function ProductsTab({
 
               {/* Row 4: Cloudflare R2 Image Uploader */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-slate-700">
-                  تصویر دارو (Cloudflare R2 Storage)
+                <label className="block text-xs font-bold text-slate-300">
+                  تصویر دارو (Cloudflare R2 Object Storage)
                 </label>
 
-                <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/50">
+                <div className="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950/60">
                   {/* Preview Box */}
-                  <div className="relative w-24 h-24 rounded-2xl bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="relative w-24 h-24 rounded-2xl bg-slate-900 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
                     {formData.imageUrl ? (
                       <Image
                         src={formData.imageUrl}
@@ -567,7 +567,7 @@ export function ProductsTab({
                         unoptimized
                       />
                     ) : (
-                      <Pill className="w-8 h-8 text-slate-300" />
+                      <Pill className="w-8 h-8 text-slate-600" />
                     )}
                   </div>
 
@@ -591,9 +591,9 @@ export function ProductsTab({
                         className="text-xs rounded-xl gap-1.5"
                       >
                         {isUploading ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-emerald-600" />
+                          <Loader2 className="w-4 h-4 animate-spin text-emerald-400" />
                         ) : (
-                          <UploadCloud className="w-4 h-4 text-emerald-600" />
+                          <UploadCloud className="w-4 h-4 text-emerald-400" />
                         )}
                         <span>{isUploading ? "در حال آپلود در R2..." : "انتخاب و آپلود عکس جدید"}</span>
                       </Button>
@@ -602,7 +602,7 @@ export function ProductsTab({
                         <button
                           type="button"
                           onClick={() => setFormData({ ...formData, imageUrl: "" })}
-                          className="text-rose-600 hover:text-rose-700 text-xs font-medium cursor-pointer"
+                          className="text-rose-400 hover:text-rose-300 text-xs font-bold cursor-pointer"
                         >
                           حذف عکس
                         </button>
@@ -617,15 +617,15 @@ export function ProductsTab({
               </div>
 
               {/* Row 5: Initial Batch & Expiry (FEFO) */}
-              <div className="p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100 space-y-3">
-                <div className="flex items-center gap-1.5 text-emerald-900 font-bold">
-                  <Boxes className="w-4 h-4 text-emerald-600" />
+              <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
+                  <Boxes className="w-4 h-4" />
                   <span>اطلاعات سری ساخت و موجودی انبار اولیه (FEFO):</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                    <label className="block text-[11px] font-medium text-slate-300 mb-1">
                       شماره بچ / سری ساخت
                     </label>
                     <Input
@@ -637,7 +637,7 @@ export function ProductsTab({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                    <label className="block text-[11px] font-medium text-slate-300 mb-1">
                       تعداد موجودی اولیه
                     </label>
                     <Input
@@ -650,8 +650,8 @@ export function ProductsTab({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-700 mb-1">
-                      تاریخ انقضا (YYYY-MM-DD)
+                    <label className="block text-[11px] font-medium text-slate-300 mb-1">
+                      تاریخ انقضا
                     </label>
                     <Input
                       type="date"
@@ -662,7 +662,7 @@ export function ProductsTab({
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-slate-700 mb-1">
+                    <label className="block text-[11px] font-medium text-slate-300 mb-1">
                       محل قفسه در انبار
                     </label>
                     <Input
@@ -678,7 +678,7 @@ export function ProductsTab({
               {/* Row 6: Toggles & Clinical notes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold text-slate-300 mb-1">
                     شرایط نگهداری
                   </label>
                   <Input
@@ -696,11 +696,11 @@ export function ProductsTab({
                     onChange={(e) =>
                       setFormData({ ...formData, requiresPrescription: e.target.checked })
                     }
-                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                    className="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer bg-slate-800 border-slate-700"
                   />
                   <label
                     htmlFor="requiresPrescription"
-                    className="text-xs font-bold text-slate-800 cursor-pointer"
+                    className="text-xs font-bold text-slate-200 cursor-pointer"
                   >
                     فروش این دارو نیازمند آپلود نسخه پزشک است
                   </label>
@@ -709,7 +709,7 @@ export function ProductsTab({
 
               {/* Row 7: Description */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-300 mb-1">
                   توضیحات و مشخصات دارویی
                 </label>
                 <textarea
@@ -717,12 +717,12 @@ export function ProductsTab({
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="موارد مصرف، عوارض احتمالی و هشدارهای داروساز..."
-                  className="w-full rounded-xl border border-slate-200 bg-white p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-800/90 p-3 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               {/* Modal Actions */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -734,7 +734,7 @@ export function ProductsTab({
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white gap-1.5"
+                  className="text-xs rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold gap-1.5"
                 >
                   {isSubmitting ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
