@@ -157,8 +157,17 @@ export async function DELETE(request: NextRequest) {
       );
     }
 
-    // Delete related rows first
-    await supabaseAdmin.from("InventoryMovement").delete().eq("inventory.productId", id);
+    // Safely delete associated inventory movements and inventory rows
+    const { data: invList } = await supabaseAdmin
+      .from("Inventory")
+      .select("id")
+      .eq("productId", id);
+
+    if (invList && invList.length > 0) {
+      const invIds = invList.map((i: any) => i.id);
+      await supabaseAdmin.from("InventoryMovement").delete().in("inventoryId", invIds);
+    }
+
     await supabaseAdmin.from("Inventory").delete().eq("productId", id);
     await supabaseAdmin.from("ProductImage").delete().eq("productId", id);
     const { error } = await supabaseAdmin.from("Product").delete().eq("id", id);
