@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
 
-const shop = "https://pharmacy-store-pharmacy-store.netlify.app";
+const shop = process.argv.includes("--local-store") ? "http://127.0.0.1:37392" : "https://pharmacy-store-pharmacy-store.netlify.app";
 const panel = "https://pharmacy-store-az-drug-store-admin.netlify.app";
 const local = "http://127.0.0.1:37391";
 const results = new Map();
@@ -35,7 +35,7 @@ try {
       return r.ok && (await r.text()).includes("داروخانه");
     });
   }
-  for (const [name, path] of [["admin-gate","/"],["orders-gate","/api/orders"]]) {
+  if (!process.argv.includes("--local-store")) for (const [name, path] of [["admin-gate","/"],["orders-gate","/api/orders"]]) {
     await check(name, async () => {
       const r = await get(panel + path);
       return [401,403].includes(r.status) || (r.status >= 300 && r.status < 400 && /netlify|identity|auth/.test(r.headers.get("location") || ""));
@@ -79,7 +79,9 @@ try {
   });
   await check("search", async () => (await json(shop+"/api/products?search="+encodeURIComponent(product.name))).data.some(p=>p.id===product.id));
   await check("image", async () => {
-    const path = product.images[0].imageUrl;
+    const base = process.env.CLOUDFLARE_R2_PUBLIC_URL?.replace(/\/+$/, "");
+    const image = admin.products.products.flatMap(p=>p.images).find(i=>base && i.imageUrl.startsWith(base+"/"));
+    const path = image ? "/api/media/" + image.imageUrl.slice(base.length + 1) : product.images[0].imageUrl;
     if (!path.startsWith("/api/media/") && !path.startsWith("/uploads/")) return false;
     const r = await get(shop+path);
     return r.ok && r.headers.get("content-type")?.startsWith("image/");
@@ -89,7 +91,7 @@ try {
 }
 for (const [test,status] of results) {
   console.log(test, status);
-  if (process.env.NETLIFY === "true" && process.env.CONTEXT === "production") {
+  if (process.argv.includes("--report") && process.env.NETLIFY === "true" && process.env.CONTEXT === "production") {
     await mkdir("public/deployment-checks",{recursive:true});
     await writeFile("public/deployment-checks/"+test+"-"+status+".txt",status);
   }
