@@ -1,3 +1,4 @@
+import { attachmentUrl } from "@/lib/storefront";
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 
@@ -16,7 +17,9 @@ export async function GET() {
 
     if (error) throw error;
 
-    return NextResponse.json({ success: true, orders });
+    return NextResponse.json({ success: true, orders: (orders ?? []).map(order => ({
+      ...order, paymentReceiptUrl: attachmentUrl(order.receiptUrl ?? order.paymentReceiptUrl),
+    })) }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error: any) {
     console.error("Error fetching orders:", error);
     return NextResponse.json(

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const accountId = process.env.CLOUDFLARE_R2_ACCOUNT_ID || "";
 const accessKeyId = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID || "";
 const secretAccessKey = process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY || "";
-const R2_BUCKET = process.env.CLOUDFLARE_R2_BUCKET_NAME || "az-drug-store";
+const R2_BUCKET = process.env.CLOUDFLARE_R2_BUCKET_NAME || "";
 
 const r2Client = new S3Client({
   region: "auto",
@@ -22,6 +22,10 @@ export async function GET(
 ) {
   try {
     const { key: keySegments } = await params;
+    if (keySegments.some(part => !part || /[\\/:%]/.test(part) || /[. ]$/.test(part)) ||
+        /^(receipts|prescriptions)$/i.test(keySegments[0])) {
+      return new NextResponse(null, { status: 404 });
+    }
     const key = keySegments.join("/");
 
     // 1. Check if file exists locally in public/uploads/

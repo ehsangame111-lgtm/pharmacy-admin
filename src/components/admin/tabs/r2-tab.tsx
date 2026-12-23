@@ -81,7 +81,7 @@ export function R2Tab() {
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-xs">
           <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
             <span className="text-slate-400 text-[11px]">نام باکت اختصاصی:</span>
-            <p className="font-mono font-bold text-emerald-400">az-drug-store</p>
+            <p className="font-mono font-bold text-emerald-400">Cloudflare R2</p>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">

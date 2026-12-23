@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
       url: mediaUrl,
       r2Url: r2Result.url,
       key,
-      bucket: "az-drug-store",
+      bucket: process.env.CLOUDFLARE_R2_BUCKET_NAME,
     });
   } catch (error: any) {
     console.error("Cloudflare R2 upload error:", error);

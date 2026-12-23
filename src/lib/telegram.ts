@@ -3,31 +3,7 @@ import { getFileBufferFromR2 } from "@/lib/r2";
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 
 export async function getLatestChatId(): Promise<string | number | null> {
-  const envChatId = process.env.TELEGRAM_CHAT_ID;
-  if (envChatId && envChatId.trim() !== "") {
-    return envChatId.trim();
-  }
-
-  try {
-    const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getUpdates`, {
-      cache: "no-store",
-    });
-    const data = await res.json();
-    if (data.ok && data.result.length > 0) {
-      const last = data.result[data.result.length - 1];
-      const chat =
-        last.message?.chat ||
-        last.channel_post?.chat ||
-        last.my_chat_member?.chat ||
-        last.callback_query?.message?.chat;
-      if (chat?.id) {
-        return chat.id;
-      }
-    }
-  } catch (error) {
-    console.error("Error auto-discovering Telegram chat ID:", error);
-  }
-  return null;
+  return process.env.TELEGRAM_CHAT_ID?.trim() || null;
 }
 
 export async function sendTelegramMessage(

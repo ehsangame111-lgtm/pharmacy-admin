@@ -1,5 +1,6 @@
 "use client";
 
+import { storefront } from "@/lib/storefront";
 import React, { useState, useEffect } from "react";
 import {
   Menu,
@@ -77,7 +78,7 @@ const tabTitles: Record<AdminTab, { title: string; subtitle: string }> = {
   },
   r2: {
     title: "تنظیمات فضای ابری Cloudflare R2",
-    subtitle: "مدیریت باکت اختصاصی az-drug-store و توزیع پرسرعت مدیا",
+    subtitle: "مدیریت باکت اختصاصی فروشگاه و توزیع پرسرعت مدیا",
   },
 };
 
@@ -108,7 +109,7 @@ export function AdminTopbar({
   const handleTestTelegram = async () => {
     try {
       setIsTestingTelegram(true);
-      const res = await fetch("/api/telegram/test");
+      const res = await fetch("/api/telegram/test", { method: "POST" });
       const data = await res.json();
       if (data.success) {
         toast.success(`پیام تست با موفقیت به تلگرام ارسال شد! (شناسه چت: ${data.chatId || "ثبت‌شده"})`);
@@ -207,7 +208,7 @@ export function AdminTopbar({
 
         {/* View Storefront */}
         <a
-          href="http://localhost:3000"
+          href={storefront}
           target="_blank"
           rel="noopener noreferrer"
           className="hidden md:inline-flex items-center gap-1.5 h-8.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md shadow-emerald-950"

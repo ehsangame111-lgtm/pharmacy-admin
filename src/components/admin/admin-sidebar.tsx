@@ -1,5 +1,6 @@
 "use client";
 
+import { storefront } from "@/lib/storefront";
 import React from "react";
 import Image from "next/image";
 import {
@@ -149,9 +150,8 @@ export function AdminSidebar({
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed top-0 right-0 z-50 h-screen w-72 bg-slate-900 border-l border-slate-800 flex flex-col justify-between transition-transform duration-300 ease-in-out md:translate-x-0 ${
-          isOpen ? "translate-x-0" : "translate-x-full md:translate-x-0"
-        }`}
+        className={`fixed top-0 right-0 z-50 h-screen w-72 bg-slate-900 border-l border-slate-800 flex flex-col justify-between transition-transform duration-300 ease-in-out md:translate-x-0 ${isOpen ? "translate-x-0" : "translate-x-full md:translate-x-0"
+          }`}
       >
         {/* Brand Header */}
         <div>
@@ -206,32 +206,29 @@ export function AdminSidebar({
                     onSelectTab(item.id);
                     onClose();
                   }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-emerald-600 text-white shadow-lg shadow-emerald-900/40"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/80"
-                  }`}
+                  className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 cursor-pointer ${isActive
+                    ? "bg-emerald-600 text-white shadow-lg shadow-emerald-900/40"
+                    : "text-slate-300 hover:text-white hover:bg-slate-800/80"
+                    }`}
                 >
                   <div className="flex items-center gap-3">
                     <Icon
-                      className={`w-4 h-4 ${
-                        isActive ? "text-white" : "text-slate-400"
-                      }`}
+                      className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-400"
+                        }`}
                     />
                     <span>{item.label}</span>
                   </div>
 
                   {item.badge && (
                     <span
-                      className={`px-2 py-0.5 text-[10px] rounded-full font-bold border ${
-                        isActive
-                          ? "bg-white/20 text-white border-white/30"
-                          : item.badgeVariant === "amber"
+                      className={`px-2 py-0.5 text-[10px] rounded-full font-bold border ${isActive
+                        ? "bg-white/20 text-white border-white/30"
+                        : item.badgeVariant === "amber"
                           ? "bg-amber-500/20 text-amber-300 border-amber-500/30"
                           : item.badgeVariant === "rose"
-                          ? "bg-rose-500/20 text-rose-300 border-rose-500/30 animate-pulse"
-                          : "bg-purple-500/20 text-purple-300 border-purple-500/30"
-                      }`}
+                            ? "bg-rose-500/20 text-rose-300 border-rose-500/30 animate-pulse"
+                            : "bg-purple-500/20 text-purple-300 border-purple-500/30"
+                        }`}
                     >
                       {item.badge}
                     </span>
@@ -250,7 +247,7 @@ export function AdminSidebar({
                 <Stethoscope className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-white">دکتر احمد ذکی</p>
+                <p className="text-xs font-bold text-white"> داکتر عبید الله </p>
                 <p className="text-[10px] text-slate-400">داروساز مسئول فنی (آنلاین)</p>
               </div>
             </div>
@@ -258,7 +255,7 @@ export function AdminSidebar({
           </div>
 
           <a
-            href="http://localhost:3000"
+            href={storefront}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-bold transition-all group shadow-sm"
