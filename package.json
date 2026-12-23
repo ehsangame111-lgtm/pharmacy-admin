@@ -4,8 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack -p 3001",
-    "build": "prisma generate && next build --webpack",
+    "build": "prisma generate && next build --webpack && npm run test:online",
     "start": "next start -p 3001",
+    "test:online": "node scripts/check-storefront.mjs",
     "lint": "eslint ."
   },
   "dependencies": {
